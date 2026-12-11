@@ -1,19 +1,18 @@
-{% set version = "0.15.0" %}
-{% set cxx_version = "0.15.0" %}
+{% set version = "0.16.0.dev0" %}
+{% set py_commit = "3011665d2d55bb32af4339a250469f8a949ed06d" %}
+{% set cxx_version = "0.16.0" %}
 
 package:
   name: symengine-wheels
   version: {{ version }}
 
 source:
-  - url: https://github.com/symengine/symengine.py/releases/download/v{{ version }}/symengine.py-{{ version }}.tar.gz
-    sha256: 5fac75a1b347308ba8b6e33b0bf74c5235446e268b3d023f80c02e1a873a7c18
+  - url: https://github.com/symengine/symengine.py/archive/{{ py_commit }}.tar.gz
+    sha256: cd20167de7598ff8e7f095e9f76516de0839408c3e74367a270ea398c0a176db
     folder: python
-    patches:
-      - 6344a52.patch
 
   - url: https://github.com/symengine/symengine/releases/download/v{{ cxx_version }}/symengine-{{ cxx_version }}.tar.gz
-    sha256: 9f75f0367221abd88b9b60ef7b104b4aa1e34e99d3152c3df2bb2467bad2f04f
+    sha256: 83a76f0acae37d24854b402699c62cc68135df822cf9bdeef3482a39546ba618
     folder: cxx
 
 build:
@@ -21,6 +20,7 @@ build:
   skip: true    # [py<311 or (is_abi3 and py>311)]
   python_version_independent: true  # [is_abi3 and py>=311]
   script_env:
+    - SETUPTOOLS_SCM_PRETEND_VERSION={{ version }}
     - SKBUILD_WHEEL_PY_API=cp311   # [is_abi3 and py>=311]
   ignore_run_exports_from:
     - gmp
@@ -58,7 +58,7 @@ requirements:
     - mpc
     - libflint
     - winpthreads-devel  # [win]
-    - llvmdev <17
+    - llvmdev 23.*
     # for llvm
     - zlib
     # for llvm

@@ -1,3 +1,5 @@
+DOCKER_PLATFORM:
+- linux/amd64
 c_compiler:
 - gcc
 c_compiler_version:
@@ -23,7 +25,7 @@ is_abi3:
 is_freethreading:
 - false
 libflint:
-- '3.5'
+- '3.6'
 mpfr:
 - '4'
 numpy:
