@@ -58,7 +58,7 @@ requirements:
     - mpc
     - libflint
     - winpthreads-devel  # [win]
-    - llvmdev 23.*
+    - llvmdev 22.*
     # for llvm
     - zlib
     # for llvm
