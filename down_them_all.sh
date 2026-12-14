@@ -11,28 +11,36 @@ if [[ "$1" == "" ]]; then
     exit 1
 fi
 
-
+# The wheels built by CI: one per config in .ci_support/.
 declare -a wheel_abis=(
-	"cp39-cp39"
-	"cp310-cp310"
 	"cp311-abi3"
-	"cp313-cp313t"
 	"cp314-cp314t")
 
 declare -a wheel_platforms=(
-	"macosx_10_13_x86_64"
+	"macosx_11_0_x86_64"
 	"macosx_11_0_arm64"
-	"manylinux_2_17_x86_64.manylinux2014_x86_64"
-	"manylinux_2_17_aarch64.manylinux2014_aarch64"
-	"manylinux_2_17_ppc64le.manylinux2014_ppc64le"
+	"manylinux2014_x86_64.manylinux_2_17_x86_64"
+	"manylinux2014_aarch64.manylinux_2_17_aarch64"
+	"manylinux2014_ppc64le.manylinux_2_17_ppc64le"
 	"win_amd64")
+
+url=https://github.com/symengine/symengine-wheels/releases/download/v${version}${version_post}
+missing=()
 
 for abi in "${wheel_abis[@]}"
 do
   for platform in "${wheel_platforms[@]}"
   do
-    curl -L -O https://github.com/symengine/symengine-wheels/releases/download/v${version}${version_post}/symengine-${version}-${abi}-${platform}.whl;
+    f=symengine-${version}-${abi}-${platform}.whl
+    curl -fL -O ${url}/${f} || missing+=("${f}")
   done
 done
 
-curl -L -O https://github.com/symengine/symengine-wheels/releases/download/v${version}${version_post}/symengine-${version}.tar.gz;
+f=symengine-${version}.tar.gz
+curl -fL -O ${url}/${f} || missing+=("${f}")
+
+if [[ ${#missing[@]} -gt 0 ]]; then
+    echo "Missing from the v${version}${version_post} release:"
+    printf '  %s\n' "${missing[@]}"
+    exit 1
+fi

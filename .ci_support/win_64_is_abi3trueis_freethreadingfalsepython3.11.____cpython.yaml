@@ -1,5 +1,7 @@
 c_compiler:
-- vs2022
+- vs
+c_compiler_version:
+- '2022'
 c_stdlib:
 - vs
 channel_sources:
@@ -7,7 +9,9 @@ channel_sources:
 channel_targets:
 - isuruf test
 cxx_compiler:
-- vs2022
+- vs
+cxx_compiler_version:
+- '2022'
 gmp:
 - '6'
 is_abi3:
@@ -15,7 +19,7 @@ is_abi3:
 is_freethreading:
 - false
 libflint:
-- '3.5'
+- '3.6'
 mpfr:
 - '4'
 numpy:
